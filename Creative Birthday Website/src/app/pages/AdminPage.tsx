@@ -23,7 +23,7 @@ export function AdminPage() {
   useEffect(() => {
     // Clear any potentially expired token when arriving at the login page
     // This fixed the "Navigate back to login show" issue!
-    localStorage.removeItem('adminToken');
+    sessionStorage.removeItem('adminToken');
     setToken(null);
 
     const interval = setInterval(() => {
@@ -43,7 +43,7 @@ export function AdminPage() {
 
     try {
       const data = await adminLogin(formData);
-      localStorage.setItem('adminToken', data.access_token);
+      sessionStorage.setItem('adminToken', data.access_token);
       
       // Navigate directly to dashboard!
       navigate('/admin/dashboard', { replace: true });
