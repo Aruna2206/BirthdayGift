@@ -6,9 +6,9 @@ import { adminLogin } from '../../services/loginApiClient';
 
 export function AdminPage() {
   const navigate = useNavigate();
-  const [token, setToken] = useState<string | null>(null); // Start with null to force re-check after mount
-  const [username, setUsername] = useState('mylove');
-  const [password, setPassword] = useState('forever');
+  const [token, setToken] = useState<string | null>(null); 
+  const [username, setUsername] = useState('jaso');
+  const [password, setPassword] = useState('1023');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -23,7 +23,7 @@ export function AdminPage() {
   useEffect(() => {
     // Clear any potentially expired token when arriving at the login page
     // This fixed the "Navigate back to login show" issue!
-    sessionStorage.removeItem('adminToken');
+    localStorage.removeItem('adminToken');
     setToken(null);
 
     const interval = setInterval(() => {
@@ -43,7 +43,7 @@ export function AdminPage() {
 
     try {
       const data = await adminLogin(formData);
-      sessionStorage.setItem('adminToken', data.access_token);
+      localStorage.setItem('adminToken', data.access_token);
       
       // Navigate directly to dashboard!
       navigate('/admin/dashboard', { replace: true });
@@ -87,7 +87,7 @@ export function AdminPage() {
         {[...Array(15)].map((_, i) => (
           <motion.div
             key={`music-${i}`}
-            className="absolute text-pink-300/30"
+            className="absolute text-pink-500/30"
             initial={{
               x: Math.random() * window.innerWidth,
               y: typeof window !== 'undefined' ? window.innerHeight + 100 : 1000,
@@ -112,7 +112,7 @@ export function AdminPage() {
         {[...Array(20)].map((_, i) => (
           <motion.div
             key={`star-${i}`}
-            className="absolute text-yellow-300/20"
+            className="absolute text-pink-500/20"
             initial={{
               x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1000),
               y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 1000),
@@ -150,7 +150,7 @@ export function AdminPage() {
           }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
-          <Heart size={600} fill="currentColor" className="text-pink-200" />
+          <Heart size={600} fill="currentColor" className="text-white" />
         </motion.div>
       </div>
 
@@ -161,9 +161,9 @@ export function AdminPage() {
         transition={{ delay: 1, duration: 1, type: "spring", bounce: 0.4 }}
         className="absolute w-56 h-64 bg-white/90 backdrop-blur-sm rounded-xl shadow-xl p-3 z-0 border border-white/50 hidden md:block"
       >
-        <div className="w-full h-4/5 bg-gradient-to-br from-pink-100 to-rose-100 rounded-md overflow-hidden flex items-center justify-center">
+        <div className="w-full h-4/5 bg-gradient-to-br from-pink-500 to-rose-500 rounded-md overflow-hidden flex items-center justify-center">
           <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ repeat: Infinity, duration: 2 }}>
-            <Heart size={60} className="text-pink-400" fill="currentColor" />
+            <Heart size={60} className="text-pink-500" fill="currentColor" />
           </motion.div>
         </div>
         <p className="text-center mt-3 text-pink-500 font-bold tracking-wide">Admin Access</p>
@@ -175,12 +175,12 @@ export function AdminPage() {
         transition={{ delay: 1.2, duration: 1, type: "spring", bounce: 0.4 }}
         className="absolute w-56 h-64 bg-white/90 backdrop-blur-sm rounded-xl shadow-xl p-3 z-0 border border-white/50 hidden md:block"
       >
-        <div className="w-full h-4/5 bg-gradient-to-br from-rose-100 to-red-100 rounded-md overflow-hidden flex items-center justify-center">
+        <div className="w-full h-4/5 bg-gradient-to-br from-pink-500 to-rose-500 rounded-md overflow-hidden flex items-center justify-center">
           <motion.div animate={{ rotate: [0, 10, -10, 0] }} transition={{ repeat: Infinity, duration: 3 }}>
-            <PartyPopper size={60} className="text-rose-400" />
+            <PartyPopper size={60} className="text-pink-500" />
           </motion.div>
         </div>
-        <p className="text-center mt-3 text-rose-500 font-bold tracking-wide">Upload Time!</p>
+        <p className="text-center mt-3 text-pink-500 font-bold tracking-wide">Upload Time!</p>
       </motion.div>
 
       {/* Login card */}
@@ -195,7 +195,7 @@ export function AdminPage() {
         {[...Array(8)].map((_, i) => (
           <motion.div
             key={`sparkle-${i}`}
-            className="absolute text-yellow-400"
+            className="absolute text-pink-500"
             style={{
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
@@ -235,11 +235,11 @@ export function AdminPage() {
             }}
             className="relative"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-pink-500 to-red-500 rounded-full blur-xl opacity-50 group-hover/card:bg-gradient-to-br group-hover/card:from-rose-400 group-hover/card:to-pink-600 transition-colors" />
-            <div className="relative flex items-center justify-center bg-gradient-to-br from-pink-500 via-rose-500 to-red-500 p-3 rounded-full shadow-xl overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full blur-xl opacity-50 group-hover/card:bg-gradient-to-br group-hover/card:from-pink-500 group-hover/card:to-white transition-colors" />
+            <div className="relative flex items-center justify-center bg-gradient-to-br from-pink-400 via-rose-400 to-red-400 p-3 rounded-full shadow-xl overflow-hidden">
               <Lock className="text-white group-hover/card:scale-110 transition-transform duration-300" size={48} fill="currentColor" />
               <div className="absolute inset-0 flex items-center justify-center pt-1 pr-[1px]">
-                  <Sparkles className="text-yellow-300 group-hover/card:scale-110 transition-transform duration-300" size={18} fill="currentColor" />
+                  <Sparkles className="text-pink-500 group-hover/card:scale-110 transition-transform duration-300" size={18} fill="currentColor" />
               </div>
             </div>
           </motion.div>
@@ -251,7 +251,7 @@ export function AdminPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}
         >
-          <h1 className="text-4xl font-bold text-center mb-2 bg-gradient-to-r from-pink-600 via-rose-600 to-red-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold text-center mb-2 bg-gradient-to-r from-pink-400 via-rose-400 to-red-400 bg-clip-text text-transparent">
            Love Portal
           </h1>
           <div className="flex items-center justify-center gap-2 mb-6">
@@ -279,7 +279,7 @@ export function AdminPage() {
               animate={{ rotate: [0, -360] }}
               transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
             >
-              <Heart className="text-rose-500" size={20} fill="currentColor" />
+              <Heart className="text-pink-500" size={20} fill="currentColor" />
             </motion.div>
           </div>
         </motion.div>
@@ -297,7 +297,7 @@ export function AdminPage() {
               Admin Username
             </label>
             <motion.div whileTap={{ scale: 0.98 }} className="relative group">
-              <div className="absolute inset-0 bg-pink-400 rounded-2xl blur opacity-0 group-focus-within:opacity-30 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-pink-500 rounded-2xl blur opacity-0 group-focus-within:opacity-30 transition-opacity duration-300" />
               <input
                 type="text"
                 value={username}
@@ -314,7 +314,7 @@ export function AdminPage() {
               Password
             </label>
             <motion.div whileTap={{ scale: 0.98 }} className="relative group">
-              <div className="absolute inset-0 bg-pink-400 rounded-2xl blur opacity-0 group-focus-within:opacity-30 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-pink-500 rounded-2xl blur opacity-0 group-focus-within:opacity-30 transition-opacity duration-300" />
               <input
                 type="password"
                 value={password}
@@ -330,7 +330,7 @@ export function AdminPage() {
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: -10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              className="bg-red-100 border-2 border-red-400 text-red-700 px-5 py-4 rounded-2xl text-sm font-medium text-center"
+              className="bg-pink-100 border-2 border-pink-500 text-pink-500 px-5 py-4 rounded-2xl text-sm font-medium text-center"
             >
               {error}
             </motion.div>
@@ -341,7 +341,7 @@ export function AdminPage() {
             whileHover={!loading && username && password ? { scale: 1.03, boxShadow: "0 20px 40px rgba(236, 72, 153, 0.4)" } : {}}
             whileTap={!loading && username && password ? { scale: 0.97 } : {}}
             type="submit"
-            className="w-full bg-gradient-to-r from-pink-500 via-rose-500 to-red-500 text-white py-4 rounded-2xl font-bold text-base shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2 relative overflow-hidden group disabled:opacity-70 disabled:cursor-not-allowed"
+            className="w-full bg-gradient-to-r from-pink-400 via-rose-400 to-red-400 text-white py-4 rounded-2xl font-bold text-base shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2 relative overflow-hidden group disabled:opacity-70 disabled:cursor-not-allowed"
           >
             {loading ? (
               <span className="animate-pulse">Authenticating Admin...</span>

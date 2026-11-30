@@ -12,8 +12,8 @@ export function LoginPage({ onLogin }: LoginPageProps) {
   const [error, setError] = useState('');
 
   const CREDENTIALS = {
-    username: 'mylove',
-    password: 'forever'
+    username: 'jaso',
+    password: '1023'
   };
 
   const [messageIndex, setMessageIndex] = useState(0);
@@ -32,12 +32,12 @@ export function LoginPage({ onLogin }: LoginPageProps) {
   }, []);
 
   const errorMessages = [
-    "Invalid credentials. Think properly Mama why you are doing this.",
-    "Come on Mama, I know you can remember the key!",
-    "Oops! Wrong password. Think harder,Mama.",
-    "Not quite right. Put some thought into it,Mama!",
-    "Access denied! Don't let me down,Mama!",
-    "Are you reallyMama? Try again!"
+    "Invalid credentials. Think properly pattanikunju why you are doing this.",
+    "Come on thangamailu, I know you can remember the key!",
+    "Oops! Wrong password. Think harder,pattu kunju.",
+    "Not quite right. Put some thought into it,karuva !",
+    "Access denied! Don't let me down,sodabuddy!",
+    "Are you really chella kutty ? Try again!"
   ];
 
   const handleLogin = (e: React.FormEvent) => {
@@ -89,7 +89,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
         {[...Array(15)].map((_, i) => (
           <motion.div
             key={`music-${i}`}
-            className="absolute text-pink-300/30"
+            className="absolute text-pink-500/30"
             initial={{
               x: Math.random() * window.innerWidth,
               y: window.innerHeight + 100,
@@ -115,7 +115,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
         {[...Array(20)].map((_, i) => (
           <motion.div
             key={`star-${i}`}
-            className="absolute text-yellow-300/20"
+            className="absolute text-pink-500/20"
             initial={{
               x: Math.random() * window.innerWidth,
               y: Math.random() * window.innerHeight,
@@ -155,7 +155,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
           }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
-          <Heart size={600} fill="currentColor" className="text-pink-200" />
+          <Heart size={600} fill="currentColor" className="text-white" />
         </motion.div>
       </div>
 
@@ -166,9 +166,9 @@ export function LoginPage({ onLogin }: LoginPageProps) {
         transition={{ delay: 1, duration: 1, type: "spring", bounce: 0.4 }}
         className="absolute w-56 h-64 bg-white/90 backdrop-blur-sm rounded-xl shadow-xl p-3 z-0 border border-white/50 hidden md:block"
       >
-        <div className="w-full h-4/5 bg-gradient-to-br from-pink-100 to-rose-100 rounded-md overflow-hidden flex items-center justify-center">
+        <div className="w-full h-4/5 bg-gradient-to-br from-pink-100 to-rose-200 rounded-md overflow-hidden flex items-center justify-center">
           <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ repeat: Infinity, duration: 2 }}>
-            <Heart size={60} className="text-pink-400" fill="currentColor" />
+            <Heart size={60} className="text-pink-500" fill="currentColor" />
           </motion.div>
         </div>
         <p className="text-center mt-3 text-pink-500 font-bold tracking-wide">Memories...</p>
@@ -180,12 +180,12 @@ export function LoginPage({ onLogin }: LoginPageProps) {
         transition={{ delay: 1.2, duration: 1, type: "spring", bounce: 0.4 }}
         className="absolute w-56 h-64 bg-white/90 backdrop-blur-sm rounded-xl shadow-xl p-3 z-0 border border-white/50 hidden md:block"
       >
-        <div className="w-full h-4/5 bg-gradient-to-br from-rose-100 to-red-100 rounded-md overflow-hidden flex items-center justify-center">
+        <div className="w-full h-4/5 bg-gradient-to-br from-pink-100 to-rose-200 rounded-md overflow-hidden flex items-center justify-center">
           <motion.div animate={{ rotate: [0, 10, -10, 0] }} transition={{ repeat: Infinity, duration: 3 }}>
-            <PartyPopper size={60} className="text-rose-400" />
+            <PartyPopper size={60} className="text-pink-500" />
           </motion.div>
         </div>
-        <p className="text-center mt-3 text-rose-500 font-bold tracking-wide">Best Day Ever!</p>
+        <p className="text-center mt-3 text-pink-500 font-bold tracking-wide">Best Day Ever!</p>
       </motion.div>
 
       {/* Login card */}
@@ -200,7 +200,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
         {[...Array(8)].map((_, i) => (
           <motion.div
             key={`sparkle-${i}`}
-            className="absolute text-yellow-400"
+            className="absolute text-pink-500"
             style={{
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
@@ -240,11 +240,11 @@ export function LoginPage({ onLogin }: LoginPageProps) {
             }}
             className="relative"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-pink-500 to-red-500 rounded-full blur-xl opacity-50 group-hover/card:bg-gradient-to-br group-hover/card:from-rose-400 group-hover/card:to-pink-600 transition-colors" />
-            <div className="relative flex items-center justify-center bg-gradient-to-br from-pink-500 via-rose-500 to-red-500 p-3 rounded-full shadow-xl overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full blur-xl opacity-50 group-hover/card:bg-gradient-to-br group-hover/card:from-pink-500 group-hover/card:to-white transition-colors" />
+            <div className="relative flex items-center justify-center bg-gradient-to-br from-pink-400 via-rose-400 to-red-400 p-3 rounded-full shadow-xl overflow-hidden">
               <Heart className="text-white group-hover/card:scale-110 transition-transform duration-300" size={48} fill="currentColor" />
               <div className="absolute inset-0 flex items-center justify-center pt-1 pr-[1px]">
-                  <Lock className="text-rose-500 group-hover/card:scale-110 transition-transform duration-300" size={18} fill="currentColor" />
+                  <Lock className="text-pink-500 group-hover/card:scale-110 transition-transform duration-300" size={18} fill="currentColor" />
               </div>
             </div>
           </motion.div>
@@ -256,7 +256,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}
         >
-          <h1 className="text-4xl font-bold text-center mb-2 bg-gradient-to-r from-pink-600 via-rose-600 to-red-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold text-center mb-2 bg-gradient-to-r from-pink-400 via-rose-400 to-red-400 bg-clip-text text-transparent">
             Our Love Portal
           </h1>
           <div className="flex items-center justify-center gap-2 mb-6">
@@ -284,7 +284,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
               animate={{ rotate: [0, -360] }}
               transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
             >
-              <Heart className="text-rose-500" size={20} fill="currentColor" />
+              <Heart className="text-pink-500" size={20} fill="currentColor" />
             </motion.div>
           </div>
         </motion.div>
@@ -302,7 +302,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
               Username
             </label>
             <motion.div whileTap={{ scale: 0.98 }} className="relative group">
-              <div className="absolute inset-0 bg-pink-400 rounded-2xl blur opacity-0 group-focus-within:opacity-30 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-pink-500 rounded-2xl blur opacity-0 group-focus-within:opacity-30 transition-opacity duration-300" />
               <input
                 type="text"
                 value={username}
@@ -318,7 +318,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
               Password
             </label>
             <motion.div whileTap={{ scale: 0.98 }} className="relative group">
-              <div className="absolute inset-0 bg-pink-400 rounded-2xl blur opacity-0 group-focus-within:opacity-30 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-pink-500 rounded-2xl blur opacity-0 group-focus-within:opacity-30 transition-opacity duration-300" />
               <input
                 type="password"
                 value={password}
@@ -333,7 +333,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: -10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              className="bg-red-100 border-2 border-red-400 text-red-700 px-5 py-4 rounded-2xl text-sm font-medium"
+              className="bg-pink-100 border-2 border-pink-500 text-pink-500 px-5 py-4 rounded-2xl text-sm font-medium"
             >
               {error}
             </motion.div>
@@ -343,7 +343,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
             whileHover={{ scale: 1.03, boxShadow: "0 20px 40px rgba(236, 72, 153, 0.4)" }}
             whileTap={{ scale: 0.97 }}
             type="submit"
-            className="w-full bg-gradient-to-r from-pink-500 via-rose-500 to-red-500 text-white py-4 rounded-2xl font-bold text-base shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2 relative overflow-hidden group"
+            className="w-full bg-gradient-to-r from-pink-400 via-rose-400 to-red-400 text-white py-4 rounded-2xl font-bold text-base shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2 relative overflow-hidden group"
           >
             <motion.div
               className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/30 to-white/0"
@@ -361,12 +361,12 @@ export function LoginPage({ onLogin }: LoginPageProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 1 }}
-          className="mt-6 p-3 bg-gradient-to-r from-pink-100 to-purple-100 rounded-xl border-2 border-pink-200"
+          className="mt-6 p-3 bg-gradient-to-r from-pink-500 to-rose-500 rounded-xl border-2 border-pink-200"
         >
           <p className="text-center text-sm text-gray-600">
             💡 <span className="font-semibold">Hint:</span> username{' '}
-            <span className="font-bold text-pink-600">"mylove"</span> & password{' '}
-            <span className="font-bold text-pink-600">"forever"</span>
+            <span className="font-bold text-pink-500">"mylove"</span> & password{' '}
+            <span className="font-bold text-pink-500">"forever"</span>
           </p>
         </motion.div> */}
       </motion.div>

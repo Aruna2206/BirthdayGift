@@ -23,7 +23,7 @@ const ProtectedRoute = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
 };
 
 const AdminProtectedRoute = () => {
-  const token = sessionStorage.getItem('adminToken');
+  const token = localStorage.getItem('adminToken');
   const navigate = useNavigate();
 
   if (!token) {
@@ -31,7 +31,7 @@ const AdminProtectedRoute = () => {
   }
 
   return <AdminUpload token={token} onLogout={() => {
-    sessionStorage.removeItem('adminToken');
+    localStorage.removeItem('adminToken');
     navigate('/admin');
   }} />;
 };

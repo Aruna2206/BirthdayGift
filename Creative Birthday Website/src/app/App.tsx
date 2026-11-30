@@ -4,32 +4,20 @@ import { createAppRouter } from './routes';
 
 export default function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
-    return sessionStorage.getItem('isLoggedIn') === 'true';
+    return localStorage.getItem('isLoggedIn') === 'true';
   });
-  
-  const [lastActivity, setLastActivity] = useState(() => {
-    const saved = sessionStorage.getItem('lastActivity');
-    return saved ? parseInt(saved) : Date.now();
-  });
+  const [lastActivity, setLastActivity] = useState(Date.now());
 
   useEffect(() => {
     if (!isLoggedIn) return;
 
     const checkInactivity = setInterval(() => {
-      const now = Date.now();
-      const last = parseInt(sessionStorage.getItem('lastActivity') || now.toString());
-      
-      // Logout after 5 minutes of inactivity
-      if (now - last > 5 * 60 * 1000) {
+      if (Date.now() - lastActivity > 5 * 60 * 1000) {
         handleLogout();
       }
     }, 1000);
 
-    const updateActivity = () => {
-      const now = Date.now();
-      setLastActivity(now);
-      sessionStorage.setItem('lastActivity', now.toString());
-    };
+    const updateActivity = () => setLastActivity(Date.now());
 
     window.addEventListener('mousemove', updateActivity);
     window.addEventListener('keypress', updateActivity);
@@ -43,20 +31,17 @@ export default function App() {
       window.removeEventListener('click', updateActivity);
       window.removeEventListener('scroll', updateActivity);
     };
-  }, [isLoggedIn]);
+  }, [isLoggedIn, lastActivity]);
 
   const handleLogin = () => {
-    const now = Date.now();
     setIsLoggedIn(true);
-    setLastActivity(now);
-    sessionStorage.setItem('isLoggedIn', 'true');
-    sessionStorage.setItem('lastActivity', now.toString());
+    localStorage.setItem('isLoggedIn', 'true');
+    setLastActivity(Date.now());
   };
 
   const handleLogout = () => {
     setIsLoggedIn(false);
-    sessionStorage.removeItem('isLoggedIn');
-    sessionStorage.removeItem('lastActivity');
+    localStorage.removeItem('isLoggedIn');
   };
 
   const router = createAppRouter({ 

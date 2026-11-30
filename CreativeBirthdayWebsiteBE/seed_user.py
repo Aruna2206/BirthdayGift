@@ -8,13 +8,13 @@ async def seed_user():
     await init_db()
     
     # Check if the user already exists
-    user = await models.User.find_one(models.User.username == "mylove")
+    user = await models.User.find_one(models.User.username == "jaso")
     
     if not user:
-        hashed_password = auth.get_password_hash("forever")
-        db_user = models.User(username="mylove", hashed_password=hashed_password)
+        hashed_password = auth.get_password_hash("1023")
+        db_user = models.User(username="jaso", hashed_password=hashed_password)
         await db_user.insert()
-        print("Admin user 'mylove' created with password 'forever' in MongoDB!")
+        print("Admin user 'jaso' created with password '1023' in MongoDB!")
     else:
         print("User already exists in MongoDB.")
 

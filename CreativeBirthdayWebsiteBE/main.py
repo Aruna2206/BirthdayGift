@@ -5,7 +5,6 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import timedelta
 from typing import List
-from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
 
@@ -14,12 +13,7 @@ from database import init_db
 
 load_dotenv()
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    await init_db()
-    yield
-
-app = FastAPI(title="Romantic Birthday Website API", lifespan=lifespan)
+app = FastAPI(title="Romantic Birthday Website API")
 
 # Setup CORS so the frontend can easily communicate
 allowed_origins_env = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
@@ -41,21 +35,9 @@ os.makedirs(IMAGES_FOLDER, exist_ok=True)
 # Mount the static folder at /static route
 app.mount("/static", StaticFiles(directory=IMAGES_FOLDER), name="static")
 
-@app.get("/")
-async def root():
-    return {
-        "message": "Welcome to the Romantic Birthday Website API",
-        "documentation": "/docs",
-        "status": "Running successfully on Vercel"
-    }
-
-@app.get("/")
-async def root():
-    return {
-        "message": "Welcome to the Romantic Birthday Website API",
-        "documentation": "/docs",
-        "status": "Running successfully on Vercel"
-    }
+@app.on_event("startup")
+async def startup_event():
+    await init_db()
 
 @app.post("/token", response_model=schemas.Token)
 async def login_for_access_token(form_data: OAuth2PasswordRequestForm = Depends()):
@@ -155,7 +137,7 @@ async def upload_multiple_images(
         image_url = f"/static/{filename}"
         db_image = models.Image(
             title=title if title else file.filename,
-            description=description if description else "",
+            description=description if description else "Bulk upload",
             url=image_url,
             page=page,
             category=category,
