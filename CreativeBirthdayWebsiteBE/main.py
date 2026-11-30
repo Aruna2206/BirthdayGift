@@ -49,6 +49,14 @@ async def root():
         "status": "Running successfully on Vercel"
     }
 
+@app.get("/")
+async def root():
+    return {
+        "message": "Welcome to the Romantic Birthday Website API",
+        "documentation": "/docs",
+        "status": "Running successfully on Vercel"
+    }
+
 @app.post("/token", response_model=schemas.Token)
 async def login_for_access_token(form_data: OAuth2PasswordRequestForm = Depends()):
     user = await models.User.find_one(models.User.username == form_data.username)
